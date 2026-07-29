@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geospatial Processor — BPS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bps-navy:   #003087;
+            --bps-blue:   #0057B8;
+            --bps-light:  #E8F0FB;
+            --bps-gold:   #F5A623;
+            --bps-red:    #C0262D;
+            --white:      #ffffff;
+            --gray-50:    #F7F9FC;
+            --gray-100:   #EAF0F8;
+            --gray-300:   #B8C8DC;
+            --gray-500:   #6B82A0;
+            --gray-700:   #2E4460;
+            --gray-900:   #0D1B2E;
+            --text:       #0D1B2E;
+            --text-muted: #5E7592;
+            --radius-sm:  6px;
+            --radius-md:  12px;
+            --radius-lg:  20px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--gray-50);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ── Header Bar ── */
+        .header {
+            width: 100%;
+            background: var(--bps-navy);
+            border-bottom: 3px solid var(--bps-gold);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            height: 64px;
+        }
+
+        .bps-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15;
+        }
+
+        .logo-text .name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 0.01em;
+        }
+
+        .logo-text .sub {
+            font-size: 10px;
+            font-weight: 400;
+            color: #A8C4E8;
+            letter-spacing: 0.03em;
+        }
+
+        .header-divider {
+            width: 1px;
+            height: 32px;
+            background: rgba(255,255,255,0.2);
+            margin: 0 0.25rem;
+        }
+
+        .header-title {
+            font-size: 13px;
+            font-weight: 500;
+            color: #C8DCF4;
+        }
+
+        .header-unit {
+            margin-left: auto;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--bps-gold);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: rgba(245,166,35,0.12);
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: 1px solid rgba(245,166,35,0.3);
+        }
+
+        /* ── Main Content ── */
+        .main {
+            width: 100%;
+            max-width: 560px;
+            padding: 2.5rem 1.5rem 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        /* ── Hero Card ── */
+        .hero {
+            background: linear-gradient(135deg, var(--bps-navy) 0%, var(--bps-blue) 100%);
+            border-radius: var(--radius-lg);
+            padding: 2rem 2rem 1.75rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30px; right: -30px;
+            width: 140px; height: 140px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.04);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50px; left: -20px;
+            width: 200px; height: 200px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.03);
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--bps-gold);
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-eyebrow span.dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--bps-gold);
+            display: inline-block;
+        }
+
+        .hero h1 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.25;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 0.875rem;
+            color: #A8C4E8;
+            line-height: 1.6;
+        }
+
+        /* ── Upload Card ── */
+        .upload-card {
+            background: var(--white);
+            border: 1px solid #D8E5F5;
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            box-shadow: 0 2px 16px rgba(0,48,135,0.06);
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--bps-blue);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--gray-100);
+        }
+
+        .drop-zone {
+            border: 2px dashed #B8CDE8;
+            border-radius: var(--radius-md);
+            padding: 2.25rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+            position: relative;
+            background: var(--gray-50);
+        }
+
+        .drop-zone:hover,
+        .drop-zone.dragover {
+            border-color: var(--bps-blue);
+            background: var(--bps-light);
+        }
+
+        .file-input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .drop-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 0.875rem;
+            color: var(--bps-blue);
+            display: block;
+        }
+
+        .drop-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 0.25rem;
+        }
+
+        .drop-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .file-pill {
+            display: none;
+            margin-top: 0.875rem;
+            align-items: center;
+            gap: 8px;
+            background: var(--bps-light);
+            border: 1px solid #B0CCEC;
+            border-radius: var(--radius-sm);
+            padding: 0.5rem 0.75rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--bps-navy);
+        }
+
+        .file-pill.show { display: flex; }
+
+        .file-pill svg {
+            width: 16px; height: 16px;
+            color: var(--bps-blue);
+            flex-shrink: 0;
+        }
+
+        .btn-process {
+            margin-top: 1.25rem;
+            width: 100%;
+            padding: 0.875rem 1.5rem;
+            background: var(--bps-navy);
+            color: var(--white);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s, transform 0.15s;
+            letter-spacing: 0.01em;
+        }
+
+        .btn-process:hover:not(:disabled) {
+            background: var(--bps-blue);
+            transform: translateY(-1px);
+        }
+
+        .btn-process:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-process svg { width: 18px; height: 18px; }
+
+        /* ── Progress ── */
+        .progress-wrap {
+            display: none;
+            margin-top: 1.25rem;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: var(--gray-100);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, var(--bps-blue), var(--bps-navy));
+            border-radius: 99px;
+            transition: width 0.35s ease;
+        }
+
+        /* ── Spinner ── */
+        .spinner-wrap {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            margin-top: 1.25rem;
+            padding: 0.875rem 1rem;
+            background: var(--bps-light);
+            border-radius: var(--radius-sm);
+            border: 1px solid #B0CCEC;
+        }
+
+        .spinner {
+            width: 20px; height: 20px;
+            border: 3px solid rgba(0,87,184,0.15);
+            border-top-color: var(--bps-blue);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            flex-shrink: 0;
+        }
+
+        .spinner-text {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--bps-navy);
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── Info Strip ── */
+        .info-strip {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .info-item {
+            background: var(--white);
+            border: 1px solid #D8E5F5;
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 1px 6px rgba(0,48,135,0.04);
+        }
+
+        .info-item svg {
+            width: 22px; height: 22px;
+            color: var(--bps-blue);
+            margin: 0 auto 0.4rem;
+            display: block;
+        }
+
+        .info-item .label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.2rem;
+        }
+
+        .info-item .val {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        /* ── Thanks Card ── */
+        .thanks-card {
+            background: var(--white);
+            border: 1px solid #D8E5F5;
+            border-radius: var(--radius-lg);
+            padding: 1.5rem 1.75rem;
+            box-shadow: 0 2px 16px rgba(0,48,135,0.05);
+        }
+
+        .thanks-card .heading {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--bps-navy);
+            margin-bottom: 0.2rem;
+        }
+
+        .thanks-card .sub-heading {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 1.1rem;
+        }
+
+        .interns {
+            display: flex;
+            gap: 0.625rem;
+            flex-wrap: wrap;
+        }
+
+        .intern-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bps-light);
+            border: 1px solid #B0CCEC;
+            border-radius: 99px;
+            padding: 5px 12px 5px 6px;
+        }
+
+        .intern-avatar {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: var(--bps-navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .intern-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--bps-navy);
+        }
+
+        .intern-role {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .heart {
+            display: inline-block;
+            color: var(--bps-red);
+            margin-left: auto;
+            font-size: 1rem;
+            align-self: center;
+        }
+
+        /* ── Footer ── */
+        .footer {
+            text-align: center;
+            padding: 1.5rem 1rem 2.5rem;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .footer strong { color: var(--bps-blue); font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+    <a class="bps-logo" href="#">
+        <!-- BPS Logo SVG -->
+        <svg class="logo-badge" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+            <rect width="44" height="44" rx="6" fill="#ffffff"/>
+            <!-- Globe/chart BPS-style mark -->
+            <circle cx="22" cy="17" r="9" fill="none" stroke="#003087" stroke-width="1.5"/>
+            <ellipse cx="22" cy="17" rx="4.5" ry="9" fill="none" stroke="#003087" stroke-width="1.2"/>
+            <line x1="13" y1="17" x2="31" y2="17" stroke="#003087" stroke-width="1.2"/>
+            <line x1="14" y1="12.5" x2="30" y2="12.5" stroke="#003087" stroke-width="0.9"/>
+            <line x1="14" y1="21.5" x2="30" y2="21.5" stroke="#003087" stroke-width="0.9"/>
+            <!-- BPS text -->
+            <text x="22" y="34" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="#003087" letter-spacing="1">BPS</text>
+        </svg>
+        <div class="logo-text">
+            <span class="name">BPS — Statistik Indonesia</span>
+            <span class="sub">Badan Pusat Statistik</span>
+        </div>
+    </a>
+    <div class="header-divider"></div>
+    <span class="header-title">Sistem Pemrosesan Geospasial</span>
+    <span class="header-unit">IPDS</span>
+</header>
+
+<!-- Main -->
+<main class="main">
+
+    <!-- Hero -->
+    <div class="hero">
+        <div class="hero-eyebrow">
+            <span class="dot"></span>
+            Alat Bantu Pemetaan Wilayah
+        </div>
+        <h1>Geospatial Processor - LatLong</h1>
+        <p>Silahkan Masukkan Latitude dan Longitude.</p>
+    </div>
+
+<!-- Upload Card -->
+    <div class="upload-card">
+        <div class="section-label">Cek Lokasi</div>
+
+        <form id="locationForm">
+            <div style="display: flex; gap: 1rem; margin-bottom: 1.25rem;">
+                <div style="flex: 1;">
+                    <label for="latInput" style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--gray-700); margin-bottom: 0.5rem;">Latitude</label>
+                    <input type="text" id="latInput" required placeholder="Contoh: -6.200000" style="width: 100%; padding: 0.75rem; border: 1px solid #B8CDE8; border-radius: var(--radius-sm); font-family: inherit; font-size: 0.9rem;">
+                </div>
+                <div style="flex: 1;">
+                    <label for="lngInput" style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--gray-700); margin-bottom: 0.5rem;">Longitude</label>
+                    <input type="text" id="lngInput" required placeholder="Contoh: 106.816666" style="width: 100%; padding: 0.75rem; border: 1px solid #B8CDE8; border-radius: var(--radius-sm); font-family: inherit; font-size: 0.9rem;">
+                </div>
+            </div>
+
+            <button type="submit" class="btn-process" id="submitBtn">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                Cari Alamat
+            </button>
+        </form>
+
+        <!-- Spinner -->
+        <div class="spinner-wrap" id="spinnerWrap" style="display: none; margin-top: 1rem;">
+            <div class="spinner"></div>
+            <span class="spinner-text" id="spinnerText">Mencari lokasi...</span>
+        </div>
+
+        <!-- Result Section -->
+        <div id="resultWrap" style="display: none; margin-top: 1.5rem; background: var(--gray-50); border: 1px solid #D8E5F5; border-radius: var(--radius-sm); padding: 1.25rem;">
+            <h3 style="font-size: 0.95rem; font-weight: 700; color: var(--bps-navy); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width: 20px; height: 20px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                Hasil Pencarian
+            </h3>
+            <div style="display: grid; grid-template-columns: 120px 1fr; gap: 0.5rem 1rem; font-size: 0.85rem; line-height: 1.5;">
+                <div style="color: var(--text-muted); font-weight: 600;">Kecamatan:</div>
+                <div id="resKecamatan" style="color: var(--gray-900); font-weight: 500;">-</div>
+                
+                <div style="color: var(--text-muted); font-weight: 600;">Kel/Desa:</div>
+                <div id="resDesa" style="color: var(--gray-900); font-weight: 500;">-</div>
+                
+                <div style="color: var(--text-muted); font-weight: 600;">SLS / RT RW:</div>
+                <div id="resSls" style="color: var(--gray-900); font-weight: 500;">-</div>
+
+                <div style="color: var(--text-muted); font-weight: 600;">Sub SLS:</div>
+                <div id="resSubSls" style="color: var(--gray-900); font-weight: 500;">-</div>
+
+                <div style="color: var(--text-muted); font-weight: 600; margin-top: 0.5rem;">Nama Pengawas:</div>
+                <div id="resNamaPengawas" style="color: var(--gray-900); font-weight: 500; margin-top: 0.5rem;">-</div>
+
+                <div style="color: var(--text-muted); font-weight: 600;">Email Pengawas:</div>
+                <div id="resPengawas" style="color: var(--gray-900); font-weight: 500;">-</div>
+
+                <div style="color: var(--text-muted); font-weight: 600; margin-top: 0.5rem;">Nama Pencacah:</div>
+                <div id="resNamaPencacah" style="color: var(--gray-900); font-weight: 500; margin-top: 0.5rem;">-</div>
+
+                <div style="color: var(--text-muted); font-weight: 600;">Email Pencacah:</div>
+                <div id="resPencacah" style="color: var(--gray-900); font-weight: 500;">-</div>
+            </div>
+            
+            <div id="errorMsg" style="display: none; color: var(--bps-red); font-size: 0.85rem; font-weight: 500; margin-top: 0.5rem;"></div>
+        </div>
+    </div>
+
+    <!-- Thanks Card -->
+    <div class="thanks-card">
+        <div style="display:flex; align-items:flex-start; justify-content:space-between;">
+            <div>
+                <div class="heading">🙏 Terima Kasih, Tim Magang IPDS!</div>
+                <div class="sub-heading">Atas dedikasi dan kontribusi yang luar biasa selama masa magang.</div>
+            </div>
+            <span class="heart">❤️</span>
+        </div>
+        <div class="interns">
+            <div class="intern-badge">
+                <div class="intern-avatar">AR</div>
+                <div>
+                    <div class="intern-name">Arsa</div>
+                    <div class="intern-role">Magang IPDS</div>
+                </div>
+            </div>
+            <div class="intern-badge">
+                <div class="intern-avatar">FT</div>
+                <div>
+                    <div class="intern-name">Fito</div>
+                    <div class="intern-role">Magang IPDS</div>
+                </div>
+            </div>
+            <div class="intern-badge">
+                <div class="intern-avatar">AY</div>
+                <div>
+                    <div class="intern-name">Arsya</div>
+                    <div class="intern-role">Magang IPDS</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <strong>Badan Pusat Statistik</strong> — Bidang Integrasi Pengolahan dan Diseminasi Statistik (IPDS)<br>
+    Sistem Pemrosesan Data Geospasial &copy; 2025
+</footer>
+
+<script>
+    const locationForm = document.getElementById('locationForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const spinnerWrap = document.getElementById('spinnerWrap');
+    const resultWrap = document.getElementById('resultWrap');
+    
+    const latInput = document.getElementById('latInput');
+    const lngInput = document.getElementById('lngInput');
+    
+    const resKecamatan = document.getElementById('resKecamatan');
+    const resDesa = document.getElementById('resDesa');
+    const resSls = document.getElementById('resSls');
+    const resSubSls = document.getElementById('resSubSls');
+    const resNamaPengawas = document.getElementById('resNamaPengawas');
+    const resPengawas = document.getElementById('resPengawas');
+    const resNamaPencacah = document.getElementById('resNamaPencacah');
+    const resPencacah = document.getElementById('resPencacah');
+    const errorMsg = document.getElementById('errorMsg');
+
+    locationForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        
+        const lat = parseFloat(latInput.value.replace(',', '.'));
+        const lng = parseFloat(lngInput.value.replace(',', '.'));
+        
+        if (isNaN(lat) || isNaN(lng)) {
+            alert('Format koordinat tidak valid.');
+            return;
+        }
+
+        submitBtn.disabled = true;
+        spinnerWrap.style.display = 'flex';
+        resultWrap.style.display = 'none';
+        errorMsg.style.display = 'none';
+
+        try {
+            const res = await fetch('/search_location', { 
+                method: 'POST', 
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ lat, lng })
+            });
+            
+            const data = await res.json();
+            
+            spinnerWrap.style.display = 'none';
+            resultWrap.style.display = 'block';
+            
+            if (res.ok && data.status === 'success') {
+                resKecamatan.textContent = data.data.kecamatan || '-';
+                resDesa.textContent = data.data.desa || '-';
+                resSls.textContent = data.data.sls || '-';
+                resSubSls.textContent = data.data.subsls || '-';
+                resNamaPengawas.textContent = data.data.nama_pengawas || '-';
+                resPengawas.textContent = data.data.email_pengawas || '-';
+                resNamaPencacah.textContent = data.data.nama_pencacah || '-';
+                resPencacah.textContent = data.data.email_pencacah || '-';
+            } else {
+                resKecamatan.textContent = '-';
+                resDesa.textContent = '-';
+                resSls.textContent = '-';
+                resSubSls.textContent = '-';
+                resNamaPengawas.textContent = '-';
+                resPengawas.textContent = '-';
+                resNamaPencacah.textContent = '-';
+                resPencacah.textContent = '-';
+                errorMsg.style.display = 'block';
+                errorMsg.textContent = data.message || data.detail || 'Terjadi kesalahan.';
+            }
+        } catch (err) {
+            console.error(err);
+            spinnerWrap.style.display = 'none';
+            resultWrap.style.display = 'block';
+            errorMsg.style.display = 'block';
+            errorMsg.textContent = 'Terjadi kesalahan jaringan.';
+        } finally {
+            submitBtn.disabled = false;
+        }
+    });
+</script>
+</body>
+</html>

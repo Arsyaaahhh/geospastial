@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pandas
+geopandas
+geopy
+python-multipart
+openpyxl
+jinja2
