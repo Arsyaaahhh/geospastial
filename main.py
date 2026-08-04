@@ -91,7 +91,8 @@ async def search_location(req: LocationRequest):
         kecamatan = result.get("nmkec", "")
         desa = result.get("nmdesa", "")
         sls = result.get("nmsls", result.get("nama_sls", ""))
-        subsls = result.get("idsubsls", "")
+        val_subsls = result.get("idsubsls", "")
+        subsls = str(val_subsls) if val_subsls != "" and pd.notna(val_subsls) else ""
         email_pengawas = result.get("email_pengawas", "")
         nama_pengawas = result.get("Nama Pengawas", "")
         email_pencacah = result.get("email_pencacah", "")
